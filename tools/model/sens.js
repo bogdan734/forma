@@ -1,0 +1,9 @@
+// Насколько каждая регулировка меняет каждый размер: node sens.js → prototype/js/model/fit-data.js. Запускать после pack.py
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const DIR = path.resolve(__dirname, '../../prototype/js/model'), DIALS = ['sho', 'taper', 'bust', 'deep', 'waist', 'belly', 'hips', 'hipw', 'hipd', 'thigh', 'calf', 'arm', 'fore', 'neck'], KEYS = ['sh.w', 'ne.w', 'ne.g', 'ch.w', 'ch.d', 'ch.g', 'wa.w', 'wa.d', 'wa.g', 'hi.w', 'hi.d', 'hi.g', 'ar.w', 'ar.g', 'fo.w', 'th.w', 'th.d', 'th.g', 'ca.w', 'ca.d', 'ca.g'];
+const box = vm.createContext({ atob, clamp: (v, a, b) => Math.min(b, Math.max(a, v)) }); vm.runInContext(['body.js', 'mesh.js', 'rig.js', 'fit.js'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n') + ';Object.assign(globalThis, { Mesh, Fit })', box);
+const at = (sex, q) => { const T = box.Fit.sizes(box.Mesh.shape(sex, q)); return KEYS.map(k => { const [a, b] = k.split('.'); return T[a][b] }) };
+// Мерим на обычной и на полной фигуре и берём среднее: регулировка почти линейная
+const table = sex => { const bases = [{ mus: .5, fat: .4 }, { mus: .5, fat: .8 }], from = bases.map(q => at(sex, q)); return Object.fromEntries(DIALS.map(d => [d, [1, -1].map(v => { const t = bases.map(q => at(sex, { ...q, [d]: v * .7 })); return KEYS.map((_, i) => Math.round(t.reduce((s, r, n) => s + Math.log(r[i] / from[n][i]), 0) / t.length / .7 * 1000)) })])) };
+fs.writeFileSync(path.join(DIR, 'fit-data.js'), `// Насколько каждая регулировка тела меняет каждый размер, тысячные доли: сначала в плюс, потом в минус. Собрано tools/model/sens.js\nconst SENS = ${JSON.stringify({ keys: KEYS, m: table('m'), f: table('f') }).replace(/"([a-z]+)":/g, '$1:').replace(/"/g, "'")};\n`);
+console.log(fs.statSync(path.join(DIR, 'fit-data.js')).size, 'байт');

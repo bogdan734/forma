@@ -1,0 +1,78 @@
+/* Главная страница. Числа и слова на ней считают правила приложения */
+.home header { position: sticky; top: 0; z-index: 2; background: rgb(13 14 16 / .86); backdrop-filter: blur(16px) }
+.home nav { display: flex; gap: clamp(18px, 2.4vw, 34px) } .home nav a { color: var(--dim); font-size: 16px; text-decoration: none; transition: color .2s } .home nav a:hover { color: var(--ink) }
+.home section { padding: clamp(60px, 8.4vw, 124px) var(--side) } .home h2 { max-width: 17em } .home h2 + p { max-width: 38em; margin-top: 18px; color: var(--dim) }
+
+/* Первый экран: готовность на майке меняется вместе со сном */
+.home .hero { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); align-items: center; gap: 0 clamp(12px, 2vw, 32px); height: calc(100svh - 72px); min-height: 540px; max-height: 960px; padding-block: 0; overflow: clip }
+.hero h1 { font-size: clamp(31px, 4.75vw, 74px) } .hero h1 span { display: block; white-space: nowrap } .hero .say p { max-width: 33ch; margin: 24px 0 34px; color: var(--dim); font-size: 20px }
+.man { position: relative; height: 100% }
+.shot { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 1240 / 1400; translate: -50% 0; mask-image: linear-gradient(#000 70%, transparent 92%) }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100% } .lit { opacity: var(--light, 1) }
+.num { position: absolute; left: 28%; top: 48%; width: 38%; height: 25%; background: url(/img/numbers.webp) 0 calc(var(--n, 6) / 6 * 100%) / 100% 700%; opacity: calc(.4 + .6 * var(--light, 1)) }
+.night { position: absolute; bottom: 26px; left: 50%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; width: min(100%, 480px); translate: -50% 0 } .night label { font-weight: 600 } .night output { font: 900 38px/1 var(--big) } .night :is(input, p) { grid-column: 1 / -1 } .night p { min-height: 2lh; color: var(--dim); font-size: 17px; text-wrap: balance }
+[type=range] { width: 100%; height: 48px; margin: 0; background: none; appearance: none; cursor: grab; touch-action: pan-y } [type=range]:active { cursor: grabbing }
+::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(#8d9097, #4b4d53) } ::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(#8d9097, #4b4d53) }
+::-webkit-slider-thumb { width: 18px; height: 42px; margin-top: -18px; border-radius: 6px; background: var(--acc); appearance: none } ::-moz-range-thumb { width: 18px; height: 42px; border: 0; border-radius: 6px; background: var(--acc) }
+
+/* Камера: сцена стоит на месте, прокрутка ведёт приседания */
+.home .cam { display: grid; padding: 0 } .cam > * { grid-area: 1 / 1 }
+.cam .say { position: sticky; top: 72px; z-index: 1; align-self: start; display: grid; align-content: center; gap: 18px; width: 43%; height: calc(100svh - 72px); padding-left: var(--side) } .home .cam h2 { font-size: clamp(29px, 3.3vw, 50px) } .home .cam h2 + p { margin: 0 }
+.reel { height: 480svh } .reel.calm { height: 100svh } .stage { position: sticky; top: 0; height: 100svh; overflow: clip }
+.stage :is(img, canvas) { position: absolute; bottom: 2svh; left: 63%; width: auto; max-width: none; height: min(88svh, 62vw); aspect-ratio: 1080 / 1320; translate: -50% 0 } .stage.live img { display: none }
+.count { position: absolute; top: 13svh; right: calc(var(--side) - 1vw); color: var(--acc); font: 900 min(74svh, 40vw)/.74 var(--big) } .cue { position: absolute; right: var(--side); bottom: 11svh; width: 9em; font-size: clamp(21px, 2.1vw, 31px); font-weight: 600; line-height: 1.2 }
+
+/* Вес после перерыва */
+.pick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px } .pick legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.pick label { position: relative; cursor: pointer } .pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer } .pick span { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--r); background: var(--well); font-weight: 600; white-space: nowrap; transition: background-color .2s, color .2s } .pick label:hover :not(:checked) + span { background: #2a2b2f } .pick :checked + span { background: var(--ink); color: var(--on) } .pick :focus-visible + span { outline: 3px solid var(--acc); outline-offset: 3px }
+/* Поле букв у огромного числа выше самих цифр и закрывало бы кнопки */
+.home .load { overflow: clip } .rack { position: relative; margin-top: clamp(28px, 3.6vw, 52px); pointer-events: none } .rack p { display: flex; flex-direction: column; gap: clamp(20px, 2vw, 30px) } .rack b { margin-left: -.02em; font: 900 clamp(170px, 32vw, 460px)/.72 var(--big); letter-spacing: -.02em } .rack p span { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600 }
+.bars { position: absolute; right: -3%; bottom: -10%; width: 66%; aspect-ratio: 1600 / 1100 } .bars img { position: absolute; inset: 0; opacity: 0; transition: opacity .35s } .bars .on { opacity: 1 }
+.back { margin-top: clamp(64px, 8vw, 116px) } .back ol { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; align-items: end; padding-top: 96px } .back li { font: 900 clamp(19px, calc(46vw / var(--c)), 62px)/1 var(--big); translate: 0 calc(var(--up) * -72px) } .back li:last-child { color: var(--acc) }
+
+/* Стена упражнений */
+.home .wall { padding-inline: 0 } .wall > :not(ul) { margin-inline: var(--side) } .now { margin-top: 30px; font-size: 21px; font-weight: 600 }
+.wall ul { display: grid; grid-template-columns: repeat(15, 1fr); margin-top: 18px } .wall li { aspect-ratio: 1; background: 0 0 / 1000% 900%; transition: opacity .3s calc(var(--i) * 4ms) } .lit li { background-image: url(/img/wall.webp) } .wall .off { opacity: .1 } .wall .total { display: grid; place-items: center; background: var(--acc) none; color: var(--on); font: 900 clamp(28px, 5vw, 78px)/1 var(--big) }
+
+/* Чат */
+.talk { margin-top: clamp(30px, 4vw, 56px) } .talk > label { color: var(--dim) }
+#phrase { display: block; width: 100%; height: calc(1lh + 28px); padding: 10px 0 16px; border: 0; border-bottom: 2px solid var(--line); border-radius: 0; background: none; color: var(--ink); font: 600 clamp(23px, 3.5vw, 48px)/1.2 "Golos Text", sans-serif; letter-spacing: -.02em; resize: none; transition: border-color .2s } #phrase:focus { outline: 0; border-color: var(--acc) }
+.tries { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px } .tries button { min-height: 48px; padding: 8px 18px; border: 1px solid var(--line); border-radius: var(--r); background: none; color: var(--ink); font: inherit; font-size: 16px; text-align: left; cursor: pointer; transition: border-color .2s } .tries button:hover { border-color: var(--dim) }
+.reply { display: grid; align-content: start; gap: 22px; min-height: 380px; margin-top: 44px; padding-left: clamp(0px, 25vw, 360px) } .reply > p { max-width: 34em; font-size: 21px } .reply li { display: grid; grid-template-columns: 1fr auto minmax(3.2em, auto); align-items: baseline; gap: 20px; padding: 3px 0; font-size: 20px } .reply li span + span { color: var(--dim); font-size: 17px } .reply li b { font: 900 40px/1.1 var(--big); text-align: right } .reply .btn { border: 0; font: inherit; font-weight: 600; cursor: pointer } .reply .btn:disabled { background: none; color: var(--ink); cursor: default; padding-left: 0 }
+
+/* Один день: шесть ячеек, снимки настоящие, у каждого показана нужная часть */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: clamp(30px, 4vw, 56px) } .grid article { display: grid; grid-template-rows: auto auto 1fr; padding: 28px 28px 0; border-radius: var(--r); background: var(--well); overflow: hidden } .grid p { max-width: 23em; margin-top: 8px; color: var(--dim) }
+.grid img { align-self: end; justify-self: center; width: 82%; margin-top: 28px; border-radius: var(--r) var(--r) 0 0; object-fit: cover; aspect-ratio: var(--cut); object-position: 0 var(--at, 0) }
+.morning { grid-area: 1 / 1 / 3 / 6; --cut: 780 / 1150 } .grid .morning img { width: 94% } .lunch { grid-column: 6 / 13; --cut: 780 / 1000 } .tile { grid-column: 6 / 10 } .phone { grid-column: 10 / 13 } .gym { grid-column: 1 / 8; --cut: 780 / 815; --at: 83.6% } .evening { grid-column: 8 / 13; --cut: 780 / 690; --at: 57.5% }
+.grid :is(.lunch, .gym) { grid-template: auto 1fr / minmax(0, 1fr) 50%; column-gap: 28px } .grid :is(.lunch, .gym) img { grid-area: 1 / 2 / 3 / 3; width: 100%; margin: 0 } .grid .tile { padding-bottom: 28px } .grid .tile img { align-self: center; width: 100%; border-radius: 0; aspect-ratio: auto } .grid .phone { align-content: end; padding-bottom: 28px; background: var(--acc); color: var(--on); grid-template-rows: auto auto } .phone h3 { font: 900 clamp(56px, 5.4vw, 84px)/.84 var(--big) } .grid .phone p { margin-top: 18px; color: inherit }
+
+/* Где остановится */
+.safe { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 5vw, 88px) } .safe > img { mask-image: linear-gradient(#000 62%, transparent) } .safe dl { display: grid; gap: 26px; margin-top: 38px } .safe dd { margin-top: 4px; color: var(--dim) } .own { margin-top: 44px } .own a { white-space: nowrap }
+
+/* Последний кадр */
+.home .last { position: relative; display: flex; align-items: end; height: min(100svh, 62vw); min-height: 560px; padding-bottom: clamp(48px, 6vw, 88px); overflow: clip } .last > img { position: absolute; top: 3%; right: -12%; width: 92%; max-width: none } .last .say { position: relative } .last h2 { max-width: 9em; margin-bottom: 30px; font-size: clamp(31px, 4.75vw, 74px) }
+
+@media (max-width: 1099px) { .home nav { display: none } }
+@media (max-width: 859px) {
+  .home .hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; height: auto; min-height: 0; max-height: none; padding-block: 10px 0 } .hero :is(.say, .acts) { display: contents } .hero .btn { flex: none; order: 2 } .hero .say p { order: 3; max-width: none; margin: 22px 0; font-size: 17px } .hero .btn + .btn { order: 4 }
+  .man { order: 1; height: clamp(320px, calc(100svh - 242px), 600px); margin-bottom: 14px } .shot { top: -6px; bottom: auto; height: 97% } .night { bottom: 0 } .night p { font-size: 16px } .night output { font-size: 34px } .night input { height: 44px }
+  .home .cam { display: block } .cam .say { position: static; width: auto; height: auto; padding: 72px var(--pad) 0 } .reel { height: 420svh } .stage :is(img, canvas) { left: 47%; bottom: 12svh; height: min(76svh, 132vw) } .count { top: calc(72px + 3svh); right: 16px; font-size: min(66vw, 46svh) } .cue { right: var(--pad); bottom: 3.5svh; left: var(--pad); width: auto; min-height: 2lh; text-align: center }
+  .rack b { font-size: 53vw } .bars { position: relative; right: 0; bottom: 0; width: 128%; margin: -15vw 0 0 -22% } .back { margin-top: 20px } .back ol { padding-top: 78px } .back li { translate: 0 calc(var(--up) * -56px) }
+  .wall ul { grid-template-columns: repeat(9, 1fr) }
+  .tries { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); overflow-x: auto; scrollbar-width: none } .tries button { flex: none }
+  #phrase { height: calc(2lh + 28px) } .reply { min-height: 420px; margin-top: 30px; padding-left: 0 } .reply > p { font-size: 18px } .reply li { grid-template-columns: 1fr auto minmax(3.1em, auto); gap: 14px; font-size: 17px }
+  .grid { gap: 12px } .grid img { max-width: 340px } .grid article { grid-column: 1 / -1; grid-row: auto; padding: 22px 22px 0 } .grid :is(.lunch, .gym) { grid-template: auto auto 1fr / 100% } .grid :is(.lunch, .gym) img { grid-area: 3 / 1; width: 82%; margin-top: 28px } .grid :is(.tile, .phone) { padding-bottom: 22px } .phone h3 { font-size: 76px }
+  .safe { grid-template-columns: 100%; gap: 0 } .safe > img { width: 88%; margin: 0 auto -60px } .safe .say { position: relative }
+  .home .last { flex-direction: column; align-items: stretch; height: auto; min-height: 0 } .last > img { position: static; width: 190%; margin: 0 0 -36% -45%; mask-image: linear-gradient(#000 62%, transparent 88%) } .last .acts { flex-direction: column }
+}
+@media (max-width: 399px) { .home .logo span { display: none } }
+@media (max-width: 379px) { .night p { min-height: 3lh } }
+
+/* Движение от прокрутки там, где браузер это умеет. Без него всё просто на месте */
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  @keyframes rise { from { opacity: 0; transform: translateY(44px) } } @keyframes dawn { from { opacity: .12 } } @keyframes push { from { transform: translateX(9%) } } @keyframes lift { from { transform: translateY(11%) } } @keyframes late { from { opacity: 0; visibility: hidden } }
+  .home :is(.load, .wall, .chat, .days, .safe) h2, .grid article, .safe dl > div, .talk { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22% }
+  .safe > img { animation: dawn linear both; animation-timeline: view(); animation-range: entry 30% cover 55% } .bars { animation: push linear both; animation-timeline: view(); animation-range: entry 0% cover 45% } .last > img { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 50% }
+  /* На телефоне одна и та же кнопка не стоит дважды на первом экране */
+  @media (max-width: 859px) { .home header .btn { animation: late linear both; animation-timeline: scroll(); animation-range: 45svh 60svh } }
+} }

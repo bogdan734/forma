@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0d0e10"/>
+  <!-- Буква «Ф»: блин от штанги, а сквозь него гриф -->
+  <g fill="none" stroke="#ffd02e">
+    <ellipse cx="256" cy="256" rx="139" ry="118" stroke-width="58"/>
+    <path d="M256 92v328" stroke="#0d0e10" stroke-width="92"/>
+    <path d="M256 82v348" stroke-width="56"/>
+  </g>
+</svg>

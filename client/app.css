@@ -1,0 +1,8 @@
+/* Отступы от краёв экрана: у телефона свои, у Телеграма свои */
+:root { --low: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)); --high: max(env(safe-area-inset-top), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))) }
+/* На весь экран часы телефона и кнопки Телеграма лежат поверх приложения. Записи под ними гаснут, листы и фигура, которая едет следом, останавливаются ниже */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: var(--high); z-index: 3; pointer-events: none; background: linear-gradient(var(--bg) calc(100% - 24px), transparent); animation: veil linear both; animation-timeline: scroll(root); animation-range: 0 80px } @keyframes veil { from { opacity: 0 } }
+.in { max-height: min(90dvh, calc(100dvh - var(--high) - 8px)) } .pin { padding-top: var(--high) }
+.steps { margin: 0; padding: 0 0 0 26px; display: grid; gap: 10px } .steps b { user-select: all }
+.link { display: block; padding: 12px 14px; border-radius: var(--r); background: var(--well); font: 14px/1.4 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all }
+a { color: var(--acc) }

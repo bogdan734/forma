@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Форма: тренер в Телеграме</title>
+<meta name="description" content="Собирает тренировку под твой сон и самочувствие, считает повторы камерой, подсказывает вес после перерыва и разбирает еду по словам и по снимку.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<meta property="og:title" content="План знает, как тебе спалось">
+<meta property="og:description" content="Форма собирает тренировку под твой сон, считает повторы камерой и помнит рабочие веса. Открывается в Телеграме.">
+<!-- Картинку для ссылки Телеграм берёт только по полному адресу -->
+<meta property="og:image" content="/img/og.png">
+<link rel="icon" href="/icons/192.png">
+<link rel="apple-touch-icon" href="/icons/180.png">
+<link rel="preload" as="image" href="/img/numbers.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&family=Roboto+Flex:wdth,wght@130,760&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css">
+<script type="module" src="/js/hero.js"></script>
+<script type="module" src="/js/camera.js"></script>
+<script type="module" src="/js/weight.js"></script>
+<script type="module" src="/js/wall.js"></script>
+<script type="module" src="/js/chat.js"></script>
+</head><body class="home">
+<header>
+  <a class="logo" href="/"><img src="/icons/192.png" width="36" height="36" alt=""><span>Форма</span></a>
+  <nav aria-label="Разделы"><a href="#camera">Камера</a><a href="#weight">Рабочий вес</a><a href="#chat">Чат</a><a href="#safe">Безопасность</a></nav>
+  <a class="btn go" href="/go">Открыть в Телеграме</a>
+</header>
+<main>
+  <section class="hero">
+    <div class="say">
+      <h1>План знает, <span>как тебе спалось</span></h1>
+      <p>Форма смотрит на сон, самочувствие и прошлые подходы и собирает тренировку: упражнения, веса, число подходов.</p>
+      <div class="acts"><a class="btn go" href="/go">Открыть в Телеграме</a><a class="btn" href="/app/">Попробовать в браузере</a></div>
+    </div>
+    <div class="man">
+      <div class="shot" role="img" aria-label="Спортсмен со спины. На майке готовность на сегодня">
+        <img src="/img/back-dark.webp" width="1240" height="1400" alt=""><img class="lit" src="/img/back.webp" width="1240" height="1400" fetchpriority="high" alt=""><i class="num"></i>
+      </div>
+      <div class="night">
+        <label for="sleep">Сон этой ночью</label><output for="sleep">7,5 ч</output>
+        <input id="sleep" type="range" min="4" max="8" step="0.5" value="7.5">
+        <p>Готовность 93. Работаем по плану: 21 подход, присед 95 кг.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cam" id="camera">
+    <div class="say">
+      <h2>Телефон считает повторы и подсказывает по технике</h2>
+      <p>Поставь его в двух-трёх метрах от себя. Видео никуда не уходит: телефон считает всё сам.</p>
+      <p class="dim">Камера считает повторы в 48 упражнениях и секунды ещё в трёх. Если она ошибётся, поправь число.</p>
+    </div>
+    <div class="reel"><div class="stage" role="img" aria-label="Четыре приседания с гантелью. На третьем камера просит сесть ниже">
+      <b class="count"></b><img src="/img/squat/s0.webp" width="594" height="726" loading="lazy" alt=""><canvas></canvas><p class="cue"></p>
+    </div></div>
+  </section>
+
+  <section class="load" id="weight">
+    <h2>Был перерыв. Сколько ставить на штангу?</h2>
+    <p>До него жим лёжа был 80 кг на 8 раз. Выбери, сколько прошло времени.</p>
+    <fieldset class="pick"><legend>Сколько длился перерыв</legend>
+      <label><input type="radio" name="gap" value="3"><span>Без перерыва</span></label><label><input type="radio" name="gap" value="21"><span>3 недели</span></label><label><input type="radio" name="gap" value="30" checked><span>Месяц</span></label><label><input type="radio" name="gap" value="90"><span>3 месяца</span></label><label><input type="radio" name="gap" value="365"><span>Год</span></label>
+    </fieldset>
+    <div class="rack" aria-live="polite"><p><b>62,5</b> <span>кг на 6 раз</span></p><div class="bars"><img class="on" src="/img/bar-62-5.webp" data-w="62.5" width="1600" height="1100" loading="lazy" alt="Штанга на полу. На каждую сторону: 20, 1,25 кг"></div></div>
+    <div class="back"><h3>Как вернуться к 80 кг, если подходы идут с запасом</h3><ol></ol></div>
+  </section>
+
+  <section class="wall" id="wall">
+    <h2>Тренировка из того, что есть под рукой</h2>
+    <p>В базе 89 упражнений. Выбери, что у тебя есть, и лишние погаснут.</p>
+    <fieldset class="pick"><legend>Что есть под рукой</legend>
+      <label><input type="radio" name="kit" value="0" checked><span>Зал</span></label><label><input type="radio" name="kit" value="1"><span>Гантели</span></label><label><input type="radio" name="kit" value="2"><span>Резинка</span></label><label><input type="radio" name="kit" value="3"><span>Стул и рюкзак</span></label>
+    </fieldset>
+    <p class="now" aria-live="polite">Подходит 84 упражнения</p>
+    <ul></ul>
+  </section>
+
+  <section class="chat" id="chat">
+    <div class="say">
+      <h2>Пиши обычными словами</h2>
+      <p>Еду, подходы, сон и боль Форма разбирает по своим правилам, без ИИ и без связи. Попробуй здесь.</p>
+    </div>
+    <div class="talk">
+      <label for="phrase">Что сказать тренеру</label>
+      <textarea id="phrase" rows="1" autocomplete="off" enterkeyhint="done" maxlength="200">два яйца, овсянка и кофе с молоком</textarea>
+      <div class="tries"><button type="button">жим лёжа 60 на 10, три подхода</button><button type="button">болит поясница</button><button type="button">времени только полчаса</button><button type="button">раньше приседала 60 на 8, перерыв полгода</button></div>
+      <div class="reply" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="days">
+    <h2>Один день с Формой</h2>
+    <div class="grid">
+      <article class="morning"><h3>Утром</h3><p>Отметь сон и самочувствие, и план на день готов.</p><img src="/img/day.webp" width="780" height="1688" loading="lazy" alt="Экран «Сегодня»: готовность 87, сон 6,5 часа, план на день"></article>
+      <article class="lunch"><h3>За обедом</h3><p>Сними тарелку. ИИ узнает продукты и прикинет граммы, а ты поправишь их до записи.</p><img src="/img/food.webp" width="780" height="1688" loading="lazy" alt="Экран еды: осталось 1559 ккал и кнопка снимка"></article>
+      <article class="tile"><h3>На экране телефона</h3><p>Виджет записывает воду и перекус одним нажатием.</p><img src="/img/widget.webp" width="1092" height="510" loading="lazy" alt="Виджет: осталось 1559 ккал, кнопки воды, еды и тренировки"></article>
+      <article class="phone"><h3>Шаги, сон и вес</h3><p>Приходят из телефона сами, если его подключить.</p></article>
+      <article class="gym"><h3>В зале</h3><p>Вес и повторы уже стоят. Отметь, сколько осталось в запасе, и Форма подправит вес.</p><img src="/img/gym.webp" width="780" height="1688" loading="lazy" alt="Экран тренировки: румынская тяга, 90 кг на 10 раз"></article>
+      <article class="evening"><h3>Вечером</h3><p>Вес, сила и замеры на графиках. Если вес встал, Форма скажет, что поменять.</p><img src="/img/body.webp" width="780" height="1688" loading="lazy" alt="Экран прогресса: вес 79,4 кг и график за два месяца"></article>
+    </div>
+  </section>
+
+  <section class="safe" id="safe">
+    <img src="/img/front-dark.webp" width="1100" height="1340" loading="lazy" alt="">
+    <div class="say">
+      <h2>Здесь Форма остановится</h2>
+      <dl>
+        <div><dt>Давит в груди</dt><dd>Скажет сесть и звонить 103 или 112. Этот ответ не зависит от ИИ и связи.</dd></div>
+        <div><dt>Беременность, сердце, диабет, свежая травма</dt><dd>Силовая закрыта, пока не разрешит врач.</dd></div>
+        <div><dt>Болит колено, спина или плечо</dt><dd>Уберёт на сегодня упражнения на эту зону.</dd></div>
+        <div><dt>Похудеть любой ценой</dt><dd>Калории не опустятся ниже безопасной границы, даже если попросить.</dd></div>
+      </dl>
+      <p class="own"><b>Записи остаются твоими.</b> На сервере они зашифрованы, ИИ видит их только с твоего согласия, стереть всё можно одной кнопкой. <a href="/privacy/">Что мы храним</a></p>
+    </div>
+  </section>
+
+  <section class="last">
+    <img src="/img/press.webp" width="2000" height="1300" loading="lazy" alt="Спортсмен держит штангу над головой, на майке «Сегодня» и 93">
+    <div class="say">
+      <h2>Начни с того, как тебе спалось</h2>
+      <div class="acts"><a class="btn go" href="/go">Открыть в Телеграме</a><a class="btn" href="/app/">Попробовать в браузере</a></div>
+    </div>
+  </section>
+</main>
+<footer><span>Форма не заменяет врача. Записи на снимках придуманные.</span><a href="/privacy/">Что мы храним</a></footer>
+</body></html>

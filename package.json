@@ -1,0 +1,14 @@
+{
+  "name": "forma",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "python3 tests/run.py",
+    "local": "node tests/server/serve.mjs 8790",
+    "wrangler": "wrangler",
+    "deploy": "npm run wrangler -- deploy",
+    "bot": "npm run wrangler -- secret put TELEGRAM_BOT_TOKEN"
+  },
+  "devDependencies": { "wrangler": "^4.158.0" }
+}

@@ -1,0 +1,21 @@
+import { test } from 'node:test';
+import { deepEqual, equal, ok } from 'node:assert/strict';
+import { run } from './scriptable.js';
+
+const now = new Date(), iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+const DAY = { day: iso(now), line: 'Низ Б, 56 мин', gym: { k: 'go', name: 'Низ Б', min: 56, n: 6 }, water: [1400, 2000], food: [1500, 3000], protein: [91, 143], steps: 8421, sleep: 6.5, ready: 87, undo: false }, net = (o = {}) => () => ({ ...DAY, ...o }), off = () => { throw new Error('нет сети') };
+const has = (r, ...a) => a.forEach(s => ok(r.texts.includes(s), `${s}: ${r.texts}`));
+
+test('малый: остаток, штанга и две кнопки', async () => { const r = await run({ net: net() }); deepEqual(r.texts, ['Осталось', '1 500 ккал', '1,4 л', '+250', 'Еда', '+200']); deepEqual(r.buttons, ['water', 'k200']); deepEqual(r.bars, [50]); ok(r.done); equal(r.widget.url, 'https://forma.test/go') });
+test('средний: ещё белок и тренировка', async () => { const r = await run({ family: 'medium', net: net() }); has(r, 'Белок, г', '91 из 143', 'Низ Б', '56 мин', '+250 мл', 'Еда, ккал'); has(await run({ family: 'medium', net: net({ gym: { k: 'done' } }) }), 'Зал', 'сделано') });
+test('большой и новый высокий: полосы по белку и воде, сон, шаги, три кнопки еды', async () => { for (const family of ['large', 'extraLarge', 'extraLargePortrait']) { const r = await run({ family, net: net() }); deepEqual(r.bars, [50, 64, 70]); deepEqual(r.buttons, ['water', 'k50', 'k200', 'k500']); has(r, 'Низ Б, 56 мин', 'Сон 6,5 ч, шаги 8 421, готовность 87') } });
+test('экран блокировки: коротко и без кнопок', async () => { deepEqual((await run({ family: 'accessoryRectangular', net: net() })).texts, ['Осталось 1 500 ккал', 'Белок 91 из 143 г', 'Вода 1,4 из 2 л']); deepEqual((await run({ family: 'accessoryInline', net: net() })).texts, ['Осталось 1 500 ккал']); const c = await run({ family: 'accessoryCircular', net: net() }); deepEqual([c.texts, c.bars, c.buttons], [['1 500'], [50], []]) });
+test('кнопка пишет на сервер, а отмена появляется после записи', async () => { for (const family of ['small', 'medium', 'large']) { const r = await run({ family, press: 'water', net: net({ water: [1650, 2000], undo: true }) }); deepEqual(r.asked, [['POST', 'https://forma.test/widget/abc/water']]); ok(r.texts.some(t => t.includes('1,7'))); ok(r.buttons.includes('undo'), family) } });
+test('спрятанные калории: главное число вода, еды нигде нет', async () => { const { food, protein, ...d } = DAY; for (const family of ['small', 'medium', 'large']) { const r = await run({ family, net: () => d }); ok(!r.texts.some(t => /ккал|елок|Еда/.test(t)), r.texts); deepEqual(r.buttons, ['water']); has(r, '1,4 из 2 л') } equal((await run({ family: 'accessoryCircular', net: () => d })).texts[0], '1,4') });
+test('без сети: сегодняшняя сводка остаётся, вчерашнюю не показываем, а нажатие честно не записалось', async () => {
+  const disk = {}; await run({ net: net(), disk }); has(await run({ net: off, disk }), 'Без связи', '1 500 ккал'); has(await run({ net: off, disk, press: 'water' }), 'Не записалось: нет связи', '1 500 ккал');
+  const old = {}; await run({ net: net({ day: '2020-01-01' }), disk: old }); deepEqual((await run({ net: off, disk: old })).texts, ['Форма', 'Без связи']); deepEqual((await run({ net: off })).texts, ['Форма', 'Без связи']); deepEqual((await run({ net: () => ({ error: 'server' }) })).texts, ['Форма', 'Без связи']);
+});
+test('отменённый адрес: говорим, что сделать, и старую сводку больше не показываем', async () => { const disk = {}; await run({ net: net(), disk }); const r = await run({ net: () => ({ error: 'no_link' }), disk }); ok(r.texts[1].includes('Адрес отменён') && !r.buttons.length, r.texts); ok((await run({ net: () => ({ error: 'no_link' }), family: 'accessoryInline' })).texts[0].includes('Адрес отменён')) });
+test('пустой день и перебор: штанга от края до края', async () => { deepEqual((await run({ net: net({ food: [0, 3000] }) })).bars, [0]); const r = await run({ net: net({ food: [3300, 3000] }) }); deepEqual(r.texts.slice(0, 2), ['Цель по еде есть', '3 300 ккал']); deepEqual(r.bars, [100]) });
+test('запуск из самого Scriptable показывает средний размер', async () => { const r = await run({ family: null, net: net() }); equal(r.widget, undefined); ok(r.done) });

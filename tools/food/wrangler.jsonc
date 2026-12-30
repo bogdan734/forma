@@ -1,0 +1,9 @@
+{
+  "name": "forma-food",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "ai": { "binding": "AI", "remote": true },
+  "vars": { "AI_DAY": "100000", "AI_DAY_PERSON": "100000" }
+}

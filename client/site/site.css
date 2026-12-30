@@ -1,0 +1,23 @@
+/* Общее для всех страниц сайта */
+:root { --bg: #0d0e10; --ink: #f4f5f6; --dim: #a9acb3; --well: #1c1d20; --line: #303236; --acc: #ffd02e; --on: #11131a; --r: 14px; --big: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; --pad: clamp(20px, 5vw, 72px); --side: max(var(--pad), calc((100% - 1440px) / 2 + var(--pad))) }
+* { box-sizing: border-box; min-width: 0 }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px }
+body { margin: 0; color: var(--ink); font: 18px/1.5 "Golos Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip }
+h1, h2, h3, p, ol, ul, dl, dd, figure, fieldset { margin: 0; padding: 0 } ol, ul { list-style: none } fieldset { border: 0 }
+h1, h2 { font-family: "Roboto Flex", "Golos Text", system-ui, sans-serif; font-weight: 760; font-stretch: 130%; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance }
+h2 { font-size: clamp(29px, 3.7vw, 54px) } h3, dt { font-size: 21px; font-weight: 600; line-height: 1.25 } p { text-wrap: pretty }
+img { display: block; max-width: 100%; height: auto } a { color: var(--acc) } .dim { color: var(--dim); font-size: 16px }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 6px }
+
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--side) }
+header { min-height: 72px } header .btn { min-height: 46px; padding: 0 20px; font-size: 16px }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 760 21px "Roboto Flex", sans-serif; font-stretch: 130%; letter-spacing: -.02em } .logo img { border-radius: 9px }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: var(--r); background: var(--well); color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .16s cubic-bezier(.2, .8, .2, 1), background-color .2s }
+.btn:hover { background: #2a2b2f } .btn:active { transform: scale(.97) } .go { background: var(--acc); color: var(--on) } .go:hover { background: #ffdc5e } .acts { display: flex; flex-wrap: wrap; gap: 12px }
+footer { min-height: 84px; color: var(--dim); font-size: 16px; flex-wrap: wrap }
+
+/* Текст о данных */
+.text { max-width: 760px; margin: 0 auto 0 max(0px, calc((100% - 1440px) / 2)); padding: 24px var(--pad) 72px; display: grid; gap: 18px } .text h1 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 8px } .text h2 { font-size: 25px; margin-top: 26px } .text ul { list-style: disc; padding-left: 22px; display: grid; gap: 8px }
+@media (min-width: 1000px) { .text:has(h2) { max-width: none; margin: 0; padding-inline: var(--side); grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); column-gap: 48px } .text > :is(p, ul) { max-width: 38em } .text:has(h2) > :not(h1, h2) { grid-column: 2 } .text:has(h2) > h1 { grid-column: 1 / -1 } .text > h2, .text > h2 + * { margin-top: 34px } }
+@media (max-width: 859px) { body { font-size: 17px } header .btn { min-height: 44px; padding: 0 16px } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important } }
