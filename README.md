@@ -1,14 +1,16 @@
+<img src="client/site/img/og.png" width="100%" alt="Форма: план знает, как тебе спалось">
+
 # Форма
 
 Тренер в Телеграме: собирает тренировку под твой сон и самочувствие, считает повторы камерой, помнит рабочие веса и разбирает еду по словам и по снимку. Всё это работает на твоём сервере в бесплатном плане Cloudflare.
 
-[In English](README.en.md)
+**[Попробовать](#попробовать-на-своём-компьютере) · [Поставить себе](docs/install.md) · [Правила](docs/rules.md) · [English](README.en.md)**
 
-<p>
-<img src="client/site/img/day.webp" width="200" alt="День: готовность, сон и план на сегодня">
-<img src="client/site/img/gym.webp" width="200" alt="Тренировка: вес, повторы и запас">
-<img src="client/site/img/food.webp" width="200" alt="Еда: остаток калорий, белки, жиры и углеводы">
-<img src="client/site/img/body.webp" width="200" alt="Прогресс: график веса">
+<p align="center">
+<img src="client/site/img/day.webp" width="24%" alt="День: готовность, сон и план на сегодня">
+<img src="client/site/img/gym.webp" width="24%" alt="Тренировка: вес, повторы и запас">
+<img src="client/site/img/food.webp" width="24%" alt="Еда: остаток калорий, белки, жиры и углеводы">
+<img src="client/site/img/body.webp" width="24%" alt="Прогресс: график веса">
 </p>
 
 > **Прочитай до установки.** Форма для взрослых и врача не заменяет. Правила нагрузки собраны по исследованиям, но тренер, врач и юрист их ещё не проверяли. Интерфейс только на русском.

@@ -1,6 +1,15 @@
+<img src="client/site/img/og.png" width="100%" alt="Forma: the plan knows how you slept">
+
 # Forma
 
 A strength coach that lives in Telegram. It builds each workout around how you slept and feel, counts reps with the phone camera, remembers your working weights and logs food from text or a photo. You run it on your own free Cloudflare account.
+
+<p align="center">
+<img src="client/site/img/day.webp" width="24%" alt="Today: readiness, sleep and the plan">
+<img src="client/site/img/gym.webp" width="24%" alt="Workout: weight, reps and reserve">
+<img src="client/site/img/food.webp" width="24%" alt="Food: calories left and macros">
+<img src="client/site/img/body.webp" width="24%" alt="Progress: weight chart">
+</p>
 
 **The interface is in Russian only.** The full [README](README.md), [rules](docs/rules.md) and [install guide](docs/install.md) are in Russian too.
 
